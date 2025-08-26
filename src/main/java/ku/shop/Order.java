@@ -14,6 +14,7 @@ public class Order {
     }
 
     public void addItem(Product prod, int quantity) {
+        prod.reduceStock(quantity);
         items.add(new OrderItem(prod, quantity));
         prod.cutStock(quantity);
     }

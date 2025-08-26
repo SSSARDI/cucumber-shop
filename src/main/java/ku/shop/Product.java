@@ -30,4 +30,19 @@ public class Product {
     public void setPrice(double price) {
         this.price = price;
     }
+
+    public void reduceStock(int quantity) {
+        if (quantity > stock) {
+            throw new IllegalArgumentException(
+                    "Not enough stock for " + name +
+                            ". Available: " + stock +
+                            ", Requested: " + quantity
+            );
+        }
+        this.stock -= quantity;
+    }
+
+    public boolean hasStock(int quantity) {
+        return stock >= quantity;
+    }
 }
